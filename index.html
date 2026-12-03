@@ -4,24 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fendnerd · apps</title>
+<meta name="description" content="StemLab y JazzChart: apps gratis para practicar música, para Mac y Windows.">
 <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
-<main>
-  <h1>Fendnerd</h1>
-  <p class="muted">Apps para músicos, gratis.</p>
+<body class="portada">
+<header class="top">
+  <b>Fendnerd</b>
+  <span class="muted small">Apps para músicos, gratis. Mac y Windows.</span>
+</header>
 
-  <ul class="apps">
-    <li class="card">
-      <a href="stemlab/">
-        <img src="stemlab/icono.png" alt="">
-        <div>
-          <b>StemLab</b>
-          <p class="muted small">Separá un tema en instrumentos (voz, batería, bajo, guitarra…) para practicar encima. Mac y Windows.</p>
-        </div>
-      </a>
-    </li>
-  </ul>
-</main>
+<div class="mitades">
+  <section class="mitad" data-app="stemlab">
+    <div class="foto"><img id="foto-stemlab" src="stemlab/captura.png" alt="StemLab con un tema separado en instrumentos"></div>
+    <div class="texto">
+      <div class="nombre"><img src="stemlab/icono.png" alt=""><h1>StemLab</h1></div>
+      <p>Separá un tema en instrumentos (voz, batería, bajo, guitarra…) para practicar encima. Podés silenciar o bajar cualquier instrumento, cambiar la velocidad sin cambiar el tono y repetir una parte.</p>
+      <div class="row"><a class="btn bajar" href="stemlab/">Bajar</a></div>
+      <p class="small muted para"></p>
+      <p class="small"><a href="stemlab/">Cómo instalar</a></p>
+    </div>
+  </section>
+
+  <section class="mitad" data-app="jazzchart">
+    <div class="foto"><img src="jazzchart/captura.png" alt="JazzChart mostrando el cifrado de un tema"></div>
+    <div class="texto">
+      <div class="nombre"><img src="jazzchart/icono.png" alt=""><h1>JazzChart</h1></div>
+      <p>Cifrados de standards de jazz con una banda (piano, bajo y batería) que te acompaña. Elegís el tema, el tempo y la tonalidad, y tocás encima.</p>
+      <div class="row"><a class="btn bajar" href="jazzchart/">Bajar</a></div>
+      <p class="small muted para"></p>
+      <p class="small"><a href="jazzchart/">Cómo instalar</a></p>
+    </div>
+  </section>
+</div>
+
+<script src="detector.js"></script>
+<script>
+// Si no hay captura de StemLab, se muestra el ícono.
+const fs = document.getElementById("foto-stemlab");
+fs.addEventListener("error", () => { fs.src = "stemlab/icono.png"; fs.classList.add("icono"); }, { once: true });
+
+// "Bajar" baja directo la versión justa para esta compu; si no se sabe cuál (o es un celular), lleva a la página de la app.
+detectar().then((os) => {
+  document.querySelectorAll(".mitad").forEach((m) => {
+    const app = m.dataset.app, b = m.querySelector(".bajar"), para = m.querySelector(".para");
+    if (os === "movil") {
+      para.textContent = "Es para Mac y Windows: abrí esta página en tu computadora.";
+    } else if (os) {
+      b.href = enlace(app, os);
+      para.textContent = TEXTOS[os];
+    } else {
+      para.textContent = "Te va a preguntar qué compu tenés.";
+    }
+  });
+});
+</script>
 </body>
 </html>

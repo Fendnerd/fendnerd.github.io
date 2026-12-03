@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bajar JazzChart</title>
+<link rel="icon" href="icono.png">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<main>
+  <div class="head">
+    <img src="icono.png" alt="">
+    <div>
+      <h1>JazzChart</h1>
+      <p class="muted">Cifrados de standards con una banda que te acompaña para practicar.</p>
+    </div>
+  </div>
+
+  <img class="captura" src="captura.png" alt="JazzChart mostrando el cifrado de un tema, con la lista de temas al costado y los controles de tempo y tonalidad abajo">
+
+  <!-- Lo que se detectó: un botón grande con la versión justa -->
+  <section class="card" id="detectado" hidden>
+    <p class="muted small" id="para"></p>
+    <div class="row"><a class="btn" id="bajar" href="#">Bajar JazzChart</a></div>
+    <p class="small muted"><a href="#elegir" id="otra">¿No es tu compu? Elegí otra</a></p>
+  </section>
+
+  <!-- Si no se pudo saber (o la persona quiere otra) -->
+  <section class="card" id="elegir">
+    <p><b>¿Qué compu tenés?</b></p>
+    <div class="row">
+      <a class="btn ghost" data-os="arm" href="#">Mac con Apple Silicon</a>
+      <a class="btn ghost" data-os="intel" href="#">Mac con Intel</a>
+      <a class="btn ghost" data-os="win" href="#">Windows</a>
+    </div>
+    <p class="small muted">En Mac, para saber cuál: menú <span class="ui"> → Acerca de esta Mac</span>. Si dice <b>Chip Apple M1, M2, M3…</b> es Apple Silicon; si dice <b>Procesador Intel</b>, es Intel.</p>
+  </section>
+
+  <section class="card warn" id="movil" hidden>
+    JazzChart es para Mac y Windows. Abrí este link en tu computadora.
+  </section>
+
+  <section id="pasos-mac" hidden>
+    <h2>Cómo instalar en Mac</h2>
+    <ol>
+      <li>Abrí el archivo <b>.dmg</b> que bajaste y arrastrá JazzChart a <span class="ui">Aplicaciones</span>.</li>
+      <li>Abrí JazzChart. La primera vez macOS avisa que <i>no puede comprobarla</i> ("Apple cannot check it…"): tocá <span class="ui">OK</span>. Es porque la app es gratis y no pagamos la certificación de Apple.</li>
+      <li>Andá a <span class="ui">Ajustes del Sistema → Privacidad y seguridad</span>, bajá hasta el final y tocá <span class="ui">Abrir igual</span>. Confirmá con tu contraseña.</li>
+    </ol>
+    <p class="small muted">Se hace una sola vez. Las actualizaciones después se instalan solas desde la app.</p>
+  </section>
+
+  <section id="pasos-win" hidden>
+    <h2>Cómo instalar en Windows</h2>
+    <ol>
+      <li>Abrí el archivo <b>.exe</b> que bajaste.</li>
+      <li>Si aparece "Windows protegió su PC", tocá <span class="ui">Más información</span> y después <span class="ui">Ejecutar de todos modos</span>.</li>
+      <li>Seguí el instalador. JazzChart queda en el menú Inicio.</li>
+    </ol>
+    <p class="small muted">Las actualizaciones después se instalan solas desde la app.</p>
+  </section>
+
+  <h2>Qué podés hacer</h2>
+  <ul>
+    <li>Elegir un tema y tocar encima con piano, bajo y batería.</li>
+    <li>Cambiar el tempo, la tonalidad y la cantidad de vueltas.</li>
+    <li>Sumar listas de temas desde <span class="ui">Paquetes de temas</span>, en la barra de la izquierda, o escribir los tuyos.</li>
+    <li>Imprimir o guardar los cifrados en PDF.</li>
+  </ul>
+
+  <footer><a href="../">Fendnerd</a></footer>
+</main>
+
+<script src="../detector.js"></script>
+<script>
+function mostrar(os) {
+  document.getElementById("detectado").hidden = false;
+  document.getElementById("para").textContent = TEXTOS[os];
+  const b = document.getElementById("bajar");
+  b.href = enlace("jazzchart", os);
+  b.textContent = os === "win" ? "Bajar JazzChart para Windows" : "Bajar JazzChart para Mac";
+  document.getElementById("pasos-mac").hidden = os === "win";
+  document.getElementById("pasos-win").hidden = os !== "win";
+}
+
+document.querySelectorAll("[data-os]").forEach((a) => {
+  a.href = enlace("jazzchart", a.dataset.os);
+  a.addEventListener("click", () => mostrar(a.dataset.os)); // baja y muestra los pasos de ese sistema
+});
+document.getElementById("otra").addEventListener("click", (e) => {
+  e.preventDefault();
+  document.getElementById("elegir").hidden = false;
+});
+
+detectar().then((os) => {
+  if (os === "movil") {
+    document.getElementById("movil").hidden = false;
+    document.getElementById("elegir").hidden = true;
+  } else if (os) {
+    mostrar(os);
+    document.getElementById("elegir").hidden = true;
+  }
+});
+</script>
+</body>
+</html>

@@ -63,3 +63,29 @@ li { margin: 6px 0; }
 .apps img { width: 56px; height: 56px; flex: none; }
 [hidden] { display: none !important; }
 footer { margin-top: 48px; font-size: 13px; color: var(--text2); }
+
+/* Página de una app: captura */
+.captura { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; margin: 8px 0 16px; }
+
+/* Portada: dos mitades, una al lado de la otra en compu y una arriba de la otra en celular */
+.portada { min-height: 100vh; display: flex; flex-direction: column; }
+.top { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--card); }
+.top b { font-size: 18px; }
+.mitades { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
+.mitad { display: flex; flex-direction: column; gap: 24px; padding: 40px clamp(20px, 4vw, 56px) 48px; }
+.mitad + .mitad { border-left: 1px solid var(--border); background: var(--card); }
+.foto { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.mitad + .mitad .foto { background: var(--bg); }
+.mitad:first-child .foto { background: var(--card); }
+.foto img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.foto img.icono { width: 128px; height: 128px; object-fit: contain; }
+.texto { max-width: 520px; }
+.nombre { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+.nombre img { width: 48px; height: 48px; flex: none; }
+.texto .row { margin-top: 16px; }
+.texto .btn { padding: 14px 36px; font-size: 18px; }
+@media (max-width: 760px) {
+  .mitades { grid-template-columns: 1fr; }
+  .mitad { padding: 28px 16px 36px; }
+  .mitad + .mitad { border-left: 0; border-top: 1px solid var(--border); }
+}
